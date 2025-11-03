@@ -1,0 +1,934 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MuseUp — The Creative Workspace for Musicians</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <meta name="description" content="MuseUp helps musicians and studios manage their creative projects in one structured workspace — combining collaboration, task tracking, and file management built specifically for music production.">
+  <meta property="og:title" content="MuseUp — The Creative Workspace for Musicians">
+  <meta property="og:description" content="Join the waitlist for the ultimate music production workspace">
+</head>
+<body>
+  <!-- Background Effects -->
+  <div class="bg-effects">
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+    <div class="gradient-orb orb-3"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar">
+        <div class="brand">
+          <div class="logo">
+            <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#7b2bf7"/>
+                  <stop offset="50%" style="stop-color:#9d4edd"/>
+                  <stop offset="100%" style="stop-color:#c77dff"/>
+                </linearGradient>
+                <filter id="glow">
+                  <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                  <feMerge> 
+                    <feMergeNode in="coloredBlur"/>
+                    <feMergeNode in="SourceGraphic"/> 
+                  </feMerge>
+                </filter>
+              </defs>
+              
+              <!-- Main circle background -->
+              <circle cx="22" cy="22" r="20" fill="url(#logoGradient)" filter="url(#glow)"/>
+              <circle cx="22" cy="22" r="20" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+              
+              <!-- Music collaboration symbol - connected nodes -->
+              <g transform="translate(22,22)">
+                <!-- Connection lines -->
+                <path d="M-8,-6 L0,-8 L8,-6 M-8,6 L0,8 L8,6 M-6,-8 L-6,8 M6,-8 L6,8 M-8,-6 L8,6 M8,-6 L-8,6" 
+                      stroke="white" stroke-width="1.5" stroke-opacity="0.3"/>
+                
+                <!-- Central hub -->
+                <circle cx="0" cy="0" r="3" fill="white"/>
+                <circle cx="0" cy="0" r="2" fill="url(#logoGradient)"/>
+                
+                <!-- Collaboration nodes -->
+                <circle cx="-8" cy="-6" r="2.5" fill="white" fill-opacity="0.9"/>
+                <circle cx="8" cy="-6" r="2.5" fill="white" fill-opacity="0.9"/>
+                <circle cx="-8" cy="6" r="2.5" fill="white" fill-opacity="0.9"/>
+                <circle cx="8" cy="6" r="2.5" fill="white" fill-opacity="0.9"/>
+                
+                <!-- Music wave indicators -->
+                <rect x="-1" y="-12" width="0.8" height="4" rx="0.4" fill="white" opacity="0.8"/>
+                <rect x="0.2" y="-10" width="0.8" height="6" rx="0.4" fill="white" opacity="0.6"/>
+                <rect x="1.4" y="-11" width="0.8" height="5" rx="0.4" fill="white" opacity="0.8"/>
+              </g>
+            </svg>
+          </div>
+          <span class="brand-name">MuseUp</span>
+        </div>
+        <div class="nav-links">
+          <a href="#features" class="nav-link">Features</a>
+          <a href="#how-it-works" class="nav-link">How it Works</a>
+          <a href="#pricing" class="nav-link">Pricing</a>
+          <a href="#waitlist" class="btn btn-outline">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M8 1L10.09 6.26L16 8L10.09 9.74L8 15L5.91 9.74L0 8L5.91 6.26L8 1Z" fill="currentColor"/>
+            </svg>
+            Join Waitlist
+          </a>
+        </div>
+        <button class="mobile-menu-toggle" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-text">
+            <div class="badge">
+              <span class="badge-dot"></span>
+              Coming Soon
+            </div>
+            <h1 class="hero-title">
+              The Creative Workspace<br>
+              Built for <span class="gradient-text">Musicians</span>
+            </h1>
+            <p class="hero-description">
+              MuseUp is a comprehensive platform connecting musicians through AI-powered matching, real-time WebSocket chat, role-based project management, and social discovery — all built with enterprise-grade security and performance.
+            </p>
+            
+            <form class="waitlist-form" id="waitlist-form" name="waitlist" netlify action="/thank-you.html">
+              <input type="hidden" name="form-name" value="waitlist" />
+              <div class="form-group">
+                <input 
+                  type="email" 
+                  id="email"
+                  name="email"
+                  placeholder="Enter your email address" 
+                  aria-label="Email address"
+                  required
+                >
+                <button type="submit" class="btn btn-primary">
+                  Join Waitlist
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M6 12L10 8L6 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+              <input type="hidden" name="plan" id="selected-plan" value="" />
+              <input type="hidden" name="timestamp" />
+              <p class="form-note">
+                Be among the first to experience the future of music collaboration
+              </p>
+            </form>
+
+            <div class="hero-stats">
+              <div class="stat">
+                <span class="stat-number">500+</span>
+                <span class="stat-label">Musicians Waiting</span>
+              </div>
+              <div class="stat">
+                <span class="stat-number">50+</span>
+                <span class="stat-label">Studios Interested</span>
+              </div>
+              <div class="stat">
+                <span class="stat-number">Early 2026</span>
+                <span class="stat-label">Launch Date</span>
+              </div>
+            </div>
+            
+            <div class="scroll-indicator">
+              <div class="scroll-arrow">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M7 10L12 15L17 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span class="scroll-text">Explore Features</span>
+            </div>
+          </div>
+          
+          <div class="hero-visual">
+            <div class="hero-graphic">
+              <div class="graphic-container">
+                <div class="music-waves">
+                  <div class="wave wave-1"></div>
+                  <div class="wave wave-2"></div>
+                  <div class="wave wave-3"></div>
+                  <div class="wave wave-4"></div>
+                  <div class="wave wave-5"></div>
+                </div>
+                <div class="floating-elements">
+                  <div class="floating-card card-1">
+                    <div class="card-icon">💬</div>
+                    <div class="card-content">
+                      <div class="card-title">Live Chat</div>
+                      <div class="card-subtitle">Real-time messaging</div>
+                      <div class="card-status online">●</div>
+                    </div>
+                  </div>
+                  <div class="floating-card card-2">
+                    <div class="card-icon">🤝</div>
+                    <div class="card-content">
+                      <div class="card-title">95% Match</div>
+                      <div class="card-subtitle">Perfect collaborator found</div>
+                      <div class="card-pulse"></div>
+                    </div>
+                  </div>
+                  <div class="floating-card card-3">
+                    <div class="card-icon">📊</div>
+                    <div class="card-content">
+                      <div class="card-title">Analytics</div>
+                      <div class="card-subtitle">Track your progress</div>
+                    </div>
+                  </div>
+                  <div class="floating-card card-4">
+                    <div class="card-icon">🎵</div>
+                    <div class="card-content">
+                      <div class="card-title">Beat Drop v3.2</div>
+                      <div class="card-subtitle">File uploaded</div>
+                      <div class="card-progress">
+                        <div class="progress-bar"></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="floating-card card-5">
+                    <div class="card-icon">⭐</div>
+                    <div class="card-content">
+                      <div class="card-title">Sarah liked your post</div>
+                      <div class="card-subtitle">2 min ago</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Everything you need to create music</h2>
+          <p class="section-description">
+            Streamline your music production workflow with tools designed by musicians, for musicians.
+          </p>
+        </div>
+        
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                <path d="M16 2L21.09 12.26L32 14L22 23.27L24.18 30L16 25.27L7.82 30L10 23.27L0 14L10.91 12.26L16 2Z" fill="url(#gradient1)"/>
+                <defs>
+                  <linearGradient id="gradient1" x1="0" y1="0" x2="32" y2="32">
+                    <stop offset="0%" stop-color="#7b2bf7"/>
+                    <stop offset="100%" stop-color="#c77dff"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <h3 class="feature-title">Smart Profiles & Matching</h3>
+            <p class="feature-description">
+              Create rich profiles with instruments, genres, and skills. Our AI matches you with compatible artists, producers, and musicians based on your style and location.
+            </p>
+          </div>
+          
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                <path d="M28 6H4C2.9 6 2 6.9 2 8V24C2 25.1 2.9 26 4 26H28C29.1 26 30 25.1 30 24V8C30 6.9 29.1 6 28 6ZM28 24H4V12L16 18L28 12V24ZM16 16L4 8H28L16 16Z" fill="url(#gradient2)"/>
+                <defs>
+                  <linearGradient id="gradient2" x1="0" y1="0" x2="32" y2="32">
+                    <stop offset="0%" stop-color="#7b2bf7"/>
+                    <stop offset="100%" stop-color="#c77dff"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <h3 class="feature-title">Real-time WebSocket Chat</h3>
+            <p class="feature-description">
+              Instant messaging per project with live typing indicators, file sharing, and persistent chat history. Stay connected with your creative team 24/7.
+            </p>
+          </div>
+          
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                <path d="M4 4H28V28H4V4ZM8 8V24H24V8H8ZM12 12H20V16H12V12ZM12 18H20V22H12V18Z" fill="url(#gradient3)"/>
+                <defs>
+                  <linearGradient id="gradient3" x1="0" y1="0" x2="32" y2="32">
+                    <stop offset="0%" stop-color="#7b2bf7"/>
+                    <stop offset="100%" stop-color="#c77dff"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <h3 class="feature-title">Advanced File System</h3>
+            <p class="feature-description">
+              AWS S3 powered file storage with version control, rollback capabilities, and presigned secure uploads. Track every change in your creative process.
+            </p>
+          </div>
+          
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                <path d="M26 4H6C4.9 4 4 4.9 4 6V26C4 27.1 4.9 28 6 28H26C27.1 28 28 27.1 28 26V6C28 4.9 27.1 4 26 4ZM24 24H8V8H24V24Z" fill="url(#gradient4)"/>
+                <defs>
+                  <linearGradient id="gradient4" x1="0" y1="0" x2="32" y2="32">
+                    <stop offset="0%" stop-color="#7b2bf7"/>
+                    <stop offset="100%" stop-color="#c77dff"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <h3 class="feature-title">Social Feed & Community</h3>
+            <p class="feature-description">
+              Share project updates, collaboration requests, and questions. React, comment, and build relationships with fellow musicians in the community.
+            </p>
+          </div>
+          
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                <path d="M16 2C8.3 2 2 8.3 2 16S8.3 30 16 30 30 23.7 30 16 23.7 2 16 2ZM22 17H17V22H15V17H10V15H15V10H17V15H22V17Z" fill="url(#gradient5)"/>
+                <defs>
+                  <linearGradient id="gradient5" x1="0" y1="0" x2="32" y2="32">
+                    <stop offset="0%" stop-color="#7b2bf7"/>
+                    <stop offset="100%" stop-color="#c77dff"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <h3 class="feature-title">Role-Based Projects</h3>
+            <p class="feature-description">
+              Create projects with owner, admin, and member roles. Control access to files, manage memberships, and maintain creative control while collaborating.
+            </p>
+          </div>
+          
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                <path d="M28 8V24C28 26.21 26.21 28 24 28H8C5.79 28 4 26.21 4 24V8C4 5.79 5.79 4 8 4H24C26.21 4 28 5.79 28 8ZM8 12L16 18L24 12V8H8V12Z" fill="url(#gradient6)"/>
+                <defs>
+                  <linearGradient id="gradient6" x1="0" y1="0" x2="32" y2="32">
+                    <stop offset="0%" stop-color="#7b2bf7"/>
+                    <stop offset="100%" stop-color="#c77dff"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <h3 class="feature-title">Analytics & Insights</h3>
+            <p class="feature-description">
+              Track your creative progress with daily metrics, collaboration insights, and activity analytics. See your growth as a musician and collaborator.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">How MuseUp Works</h2>
+          <p class="section-description">
+            From discovery to release, MuseUp connects musicians and streamlines every step of your creative process.
+          </p>
+        </div>
+        
+        <div class="workflow-grid">
+          <div class="workflow-step">
+            <div class="step-icon">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                <defs>
+                  <linearGradient id="stepGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#7b2bf7"/>
+                    <stop offset="100%" style="stop-color:#c77dff"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="20" cy="20" r="18" fill="url(#stepGrad1)" opacity="0.1"/>
+                <path d="M12 16C12 16 16 12 20 12C24 12 28 16 28 16M12 24C12 24 16 28 20 28C24 28 28 24 28 24" stroke="url(#stepGrad1)" stroke-width="2" fill="none"/>
+                <circle cx="12" cy="20" r="2" fill="url(#stepGrad1)"/>
+                <circle cx="20" cy="20" r="2" fill="url(#stepGrad1)"/>
+                <circle cx="28" cy="20" r="2" fill="url(#stepGrad1)"/>
+              </svg>
+            </div>
+            <div class="step-number">01</div>
+            <h3>Build Your Musical Profile</h3>
+            <p>Create a rich profile with your instruments, genres, skills, and location. Connect your Spotify, SoundCloud, and social accounts. Set your role as artist, producer, or admin to get matched with the right collaborators.</p>
+          </div>
+          
+          <div class="workflow-step">
+            <div class="step-icon">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                <defs>
+                  <linearGradient id="stepGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#7b2bf7"/>
+                    <stop offset="100%" style="stop-color:#c77dff"/>
+                  </linearGradient>
+                </defs>
+                <rect x="8" y="8" width="24" height="24" rx="4" fill="url(#stepGrad2)" opacity="0.1"/>
+                <path d="M14 18L18 22L26 14" stroke="url(#stepGrad2)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="16" cy="12" r="2" fill="url(#stepGrad2)"/>
+                <circle cx="24" cy="12" r="2" fill="url(#stepGrad2)"/>
+              </svg>
+            </div>
+            <div class="step-number">02</div>
+            <h3>Discover & Connect</h3>
+            <p>Browse the social feed for collaboration posts, project updates, and questions. Follow musicians, react to posts, and get matched with compatible artists through our AI recommendation system based on your profile.</p>
+          </div>
+          
+          <div class="workflow-step">
+            <div class="step-icon">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                <defs>
+                  <linearGradient id="stepGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#7b2bf7"/>
+                    <stop offset="100%" style="stop-color:#c77dff"/>
+                  </linearGradient>
+                </defs>
+                <path d="M8 20L16 12L24 20L32 12" stroke="url(#stepGrad3)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="16" cy="12" r="3" fill="url(#stepGrad3)"/>
+                <circle cx="32" cy="12" r="3" fill="url(#stepGrad3)"/>
+                <circle cx="8" cy="20" r="3" fill="url(#stepGrad3)"/>
+                <circle cx="24" cy="20" r="3" fill="url(#stepGrad3)"/>
+              </svg>
+            </div>
+            <div class="step-number">03</div>
+            <h3>Create Projects with Roles</h3>
+            <p>Set up projects with owner, admin, and member roles. Upload files with AWS S3 storage, version control, and secure access. Use real-time WebSocket chat for instant communication with your team.</p>
+          </div>
+          
+          <div class="workflow-step">
+            <div class="step-icon">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                <defs>
+                  <linearGradient id="stepGrad4" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#7b2bf7"/>
+                    <stop offset="100%" style="stop-color:#c77dff"/>
+                  </linearGradient>
+                </defs>
+                <path d="M20 8L24 16L32 16L26 22L28 30L20 26L12 30L14 22L8 16L16 16L20 8Z" fill="url(#stepGrad4)" opacity="0.8"/>
+              </svg>
+            </div>
+            <div class="step-number">04</div>
+            <h3>Track & Grow</h3>
+            <p>Monitor your progress with daily analytics - active collaborations, messages sent, files shared, and followers gained. Share project updates in the feed and build your reputation in the music community.</p>
+          </div>
+        </div>
+        
+        <div class="features-highlight">
+          <h3>Powered by Enterprise Technology</h3>
+          <div class="highlight-grid">
+            <div class="highlight-item">
+              <span class="highlight-icon">🤖</span>
+              <span class="highlight-text">AI Profile Matching</span>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-icon">⚡</span>
+              <span class="highlight-text">WebSocket Real-time Chat</span>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-icon">☁️</span>
+              <span class="highlight-text">AWS S3 File Storage</span>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-icon">🔒</span>
+              <span class="highlight-text">JWT Security & Roles</span>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-icon">📊</span>
+              <span class="highlight-text">Analytics Dashboard</span>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-icon">📱</span>
+              <span class="highlight-text">Social Feed & Reactions</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Community Section -->
+    <section id="community" class="community-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Join the Creative Community</h2>
+          <p class="section-description">
+            Connect with thousands of musicians, producers, and creatives already building the future of music collaboration.
+          </p>
+        </div>
+        
+        <div class="community-features">
+          <div class="community-feature">
+            <div class="feature-visual">
+              <div class="feed-mockup">
+                <div class="feed-item">
+                  <div class="user-avatar">🎸</div>
+                  <div class="feed-content">
+                    <div class="user-name">Alex M. <span class="post-type">Collaboration</span></div>
+                    <div class="feed-text">Looking for a vocalist for my indie rock project</div>
+                    <div class="feed-reactions">❤️ 12 💬 5 🎵 3</div>
+                  </div>
+                </div>
+                <div class="feed-item">
+                  <div class="user-avatar">🎹</div>
+                  <div class="feed-content">
+                    <div class="user-name">Sarah K. <span class="post-type">Project</span></div>
+                    <div class="feed-text">Just dropped a new beat - who wants to collab?</div>
+                    <div class="feed-reactions">🔥 8 💬 2 ✨ 15</div>
+                  </div>
+                </div>
+                <div class="feed-item">
+                  <div class="user-avatar">🥁</div>
+                  <div class="feed-content">
+                    <div class="user-name">Mike R. <span class="post-type">Question</span></div>
+                    <div class="feed-text">Best DAW for recording live drums? Need advice!</div>
+                    <div class="feed-reactions">👍 6 💬 12 🤔 4</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="feature-info">
+              <h3>Social Feed & Discovery</h3>
+              <p>Browse posts by type - project updates, collaboration requests, questions, or general posts. React with emojis, comment, and follow musicians. Connect your Spotify, SoundCloud, and social profiles to showcase your work.</p>
+            </div>
+          </div>
+          
+          <div class="community-feature reverse">
+            <div class="feature-visual">
+              <div class="recommendation-mockup">
+                <div class="rec-header">🤖 Recommended for You</div>
+                <div class="rec-item">
+                  <div class="rec-avatar">👨‍🎤</div>
+                  <div class="rec-info">
+                    <div class="rec-name">Jamie Lee <span class="following">Following</span></div>
+                    <div class="rec-skills">Vocals, Piano • R&B, Soul • Los Angeles</div>
+                    <div class="rec-social">🎵 Spotify • 🔗 Instagram • 1.2k followers</div>
+                    <div class="rec-match">95% Match</div>
+                  </div>
+                </div>
+                <div class="rec-item">
+                  <div class="rec-avatar">👩‍🎤</div>
+                  <div class="rec-info">
+                    <div class="rec-name">Taylor Morgan</div>
+                    <div class="rec-skills">Producer, Mixing • Electronic, Pop • NYC</div>
+                    <div class="rec-social">🎧 SoundCloud • 🎹 YouTube • 890 followers</div>
+                    <div class="rec-match">89% Match</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="feature-info">
+              <h3>AI-Powered Matching</h3>
+              <p>Based on your instruments, genres, skills, and location, our algorithm finds compatible musicians. Follow artists, track collaboration metrics, and build your network with personalized recommendations.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Preview Section -->
+    <section id="pricing" class="pricing-preview">
+      <div class="container">
+        <div class="section-header">
+          <div class="badge">
+            <span class="badge-dot"></span>
+            Coming Early 2026
+          </div>
+          <h2 class="section-title">Choose Your Creative Journey</h2>
+          <p class="section-description">
+            Join the waitlist to get early access pricing and exclusive launch benefits. All plans include core collaboration features.
+          </p>
+        </div>
+        
+        <div class="pricing-grid">
+          <div class="pricing-card">
+            <div class="plan-header">
+              <h3 class="plan-name">Starter</h3>
+              <div class="plan-price">
+                <span class="currency">$</span>
+                <span class="amount">0</span>
+                <span class="period">/month</span>
+              </div>
+              <p class="plan-description">Perfect for individual musicians starting their collaboration journey</p>
+            </div>
+            
+            <div class="plan-features">
+              <div class="feature-item">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M13.5 4.5L6 12L2.5 8.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Up to 3 active projects</span>
+              </div>
+              <div class="feature-item">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M13.5 4.5L6 12L2.5 8.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>1GB cloud storage</span>
+              </div>
+              <div class="feature-item">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M13.5 4.5L6 12L2.5 8.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Basic AI matching</span>
+              </div>
+              <div class="feature-item">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M13.5 4.5L6 12L2.5 8.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Community feed access</span>
+              </div>
+              <div class="feature-item">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M13.5 4.5L6 12L2.5 8.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Real-time chat</span>
+              </div>
+            </div>
+            
+            <button class="plan-button btn-outline">
+              <span>Join Waitlist</span>
+              <span class="button-subtitle">Free Forever</span>
+            </button>
+          </div>
+          
+          <div class="pricing-card featured">
+            <div class="popular-badge">Most Popular</div>
+            <div class="plan-header">
+              <h3 class="plan-name">Creator</h3>
+              <div class="plan-price">
+                <span class="currency">$</span>
+                <span class="amount">12</span>
+                <span class="period">/month</span>
+              </div>
+              <p class="plan-description">For serious musicians and producers ready to scale their collaborations</p>
+            </div>
+            
+            <div class="plan-features">
+              <div class="feature-item">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M13.5 4.5L6 12L2.5 8.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Unlimited projects</span>
+              </div>
+              <div class="feature-item">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M13.5 4.5L6 12L2.5 8.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>50GB cloud storage</span>
+              </div>
+              <div class="feature-item">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M13.5 4.5L6 12L2.5 8.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Advanced AI recommendations</span>
+              </div>
+              <div class="feature-item">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M13.5 4.5L6 12L2.5 8.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Priority support</span>
+              </div>
+              <div class="feature-item">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M13.5 4.5L6 12L2.5 8.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Analytics dashboard</span>
+              </div>
+              <div class="feature-item">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M13.5 4.5L6 12L2.5 8.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Version history & rollback</span>
+              </div>
+            </div>
+            
+            <button class="plan-button btn-primary">
+              <span>Join Waitlist</span>
+              <span class="button-subtitle">$9 Early Access</span>
+            </button>
+          </div>
+          
+          <div class="pricing-card">
+            <div class="plan-header">
+              <h3 class="plan-name">Studio</h3>
+              <div class="plan-price">
+                <span class="currency">$</span>
+                <span class="amount">49</span>
+                <span class="period">/month</span>
+              </div>
+              <p class="plan-description">For professional studios and music production businesses</p>
+            </div>
+            
+            <div class="plan-features">
+              <div class="feature-item">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M13.5 4.5L6 12L2.5 8.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Unlimited everything</span>
+              </div>
+              <div class="feature-item">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M13.5 4.5L6 12L2.5 8.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>500GB cloud storage</span>
+              </div>
+              <div class="feature-item">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M13.5 4.5L6 12L2.5 8.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Team management tools</span>
+              </div>
+              <div class="feature-item">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M13.5 4.5L6 12L2.5 8.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Custom branding</span>
+              </div>
+              <div class="feature-item">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M13.5 4.5L6 12L2.5 8.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>API access</span>
+              </div>
+              <div class="feature-item">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M13.5 4.5L6 12L2.5 8.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Dedicated support</span>
+              </div>
+            </div>
+            
+            <button class="plan-button btn-outline">
+              <span>Join Waitlist</span>
+              <span class="button-subtitle">$39 Early Access</span>
+            </button>
+          </div>
+        </div>
+        
+        <div class="pricing-footer">
+          <p class="pricing-note">
+            🎵 <strong>Waitlist members get exclusive early access pricing</strong> — lock in lower rates before public launch
+          </p>
+          <div class="pricing-features">
+            <div class="global-feature">
+              <span class="feature-icon">🔒</span>
+              <span>Enterprise-grade security</span>
+            </div>
+            <div class="global-feature">
+              <span class="feature-icon">☁️</span>
+              <span>99.9% uptime guarantee</span>
+            </div>
+            <div class="global-feature">
+              <span class="feature-icon">🌍</span>
+              <span>Global CDN & fast uploads</span>
+            </div>
+            <div class="global-feature">
+              <span class="feature-icon">📱</span>
+              <span>Mobile apps included</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="waitlist" class="cta-section">
+      <div class="container">
+        <div class="cta-content">
+          <h2 class="cta-title">Ready to transform your music workflow?</h2>
+          <p class="cta-description">
+            Join hundreds of musicians and studios already on the waitlist
+          </p>
+          
+          <form class="cta-form" id="cta-form" name="waitlist-cta" netlify action="/thank-you.html">
+            <input type="hidden" name="form-name" value="waitlist-cta" />
+            <div class="form-group">
+              <input 
+                type="email"
+                name="email" 
+                placeholder="Enter your email address" 
+                aria-label="Email address"
+                required
+              >
+              <button type="submit" class="btn btn-primary">
+                Join Waitlist
+              </button>
+            </div>
+            <input type="hidden" name="timestamp" />
+          </form>
+          
+          <p class="cta-note">
+            🎵 Early access • 🎯 Exclusive updates • 🚀 Launch day priority
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <div class="brand">
+            <div class="logo">
+              <svg width="40" height="40" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="logoGradient3" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#7b2bf7"/>
+                    <stop offset="50%" style="stop-color:#9d4edd"/>
+                    <stop offset="100%" style="stop-color:#c77dff"/>
+                  </linearGradient>
+                </defs>
+                
+                <circle cx="22" cy="22" r="20" fill="url(#logoGradient3)"/>
+                <circle cx="22" cy="22" r="20" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+                
+                <g transform="translate(22,22)">
+                  <path d="M-8,-6 L0,-8 L8,-6 M-8,6 L0,8 L8,6 M-6,-8 L-6,8 M6,-8 L6,8 M-8,-6 L8,6 M8,-6 L-8,6" 
+                        stroke="white" stroke-width="1.5" stroke-opacity="0.3"/>
+                  
+                  <circle cx="0" cy="0" r="3" fill="white"/>
+                  <circle cx="0" cy="0" r="2" fill="url(#logoGradient3)"/>
+                  
+                  <circle cx="-8" cy="-6" r="2.5" fill="white" fill-opacity="0.9"/>
+                  <circle cx="8" cy="-6" r="2.5" fill="white" fill-opacity="0.9"/>
+                  <circle cx="-8" cy="6" r="2.5" fill="white" fill-opacity="0.9"/>
+                  <circle cx="8" cy="6" r="2.5" fill="white" fill-opacity="0.9"/>
+                  
+                  <rect x="-1" y="-12" width="0.8" height="4" rx="0.4" fill="white" opacity="0.8"/>
+                  <rect x="0.2" y="-10" width="0.8" height="6" rx="0.4" fill="white" opacity="0.6"/>
+                  <rect x="1.4" y="-11" width="0.8" height="5" rx="0.4" fill="white" opacity="0.8"/>
+                </g>
+              </svg>
+            </div>
+            <span class="brand-name">MuseUp</span>
+          </div>
+          <p class="footer-tagline">The creative workspace built for musicians</p>
+        </div>
+        
+        <div class="footer-links">
+          <div class="footer-column">
+            <h4>Product</h4>
+            <a href="#features">Features</a>
+            <a href="#how-it-works">How it Works</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#waitlist">Waitlist</a>
+          </div>
+          
+          <div class="footer-column">
+            <h4>Company</h4>
+            <a href="#">About</a>
+            <a href="#">Blog</a>
+            <a href="#">Contact</a>
+          </div>
+          
+          <div class="footer-column">
+            <h4>Legal</h4>
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2024 MuseUp. All rights reserved.</p>
+        <p>Built with ♪ for the music community</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="features container">
+      <h2>Built for creators — features musicians love</h2>
+      <div class="feature-grid">
+        <div class="feature">
+          <div class="icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2v20" stroke="#fff" stroke-opacity="0.9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 7h14" stroke="#fff" stroke-opacity="0.9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <h3>Find collaborators</h3>
+            <p>Match with producers, vocalists and instrumentalists, share stems, and start projects together.</p>
+          </div>
+        </div>
+        <div class="feature">
+          <div class="icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 7h18M3 12h18M3 17h18" stroke="#fff" stroke-opacity="0.9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <h3>Versioned stems & session storage</h3>
+            <p>Automatic versioning, fast uploads and S3-backed storage for large WAVs and DAW sessions.</p>
+          </div>
+        </div>
+        <div class="feature">
+          <div class="icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2l3 6 6 .5-4.5 3 1.5 6L12 15l-6 3 1.5-6L3 8.5 9 8 12 2z" stroke="#fff" stroke-opacity="0.9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <h3>Project templates & workflows</h3>
+            <p>Kickstart projects with templates for recording, mixing and release workflows.</p>
+          </div>
+        </div>
+        <div class="feature">
+          <div class="icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21 15v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4" stroke="#fff" stroke-opacity="0.9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 10l5-5 5 5" stroke="#fff" stroke-opacity="0.9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <h3>Collaboration tools</h3>
+            <p>Real-time chat, comments on timelines and activity feeds to keep teams in sync.</p>
+          </div>
+        </div>
+        <div class="feature">
+          <div class="icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 7h18" stroke="#fff" stroke-opacity="0.9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 12h8" stroke="#fff" stroke-opacity="0.9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 17h4" stroke="#fff" stroke-opacity="0.9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <h3>Client & studio integrations</h3>
+            <p>Bookings, simple billing, and client approvals when you need studio-grade workflows.</p>
+          </div>
+        </div>
+        <div class="feature">
+          <div class="icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2a7 7 0 1 0 0 14 7 7 0 0 0 0-14z" stroke="#fff" stroke-opacity="0.9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8v4l2 2" stroke="#fff" stroke-opacity="0.9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <h3>Discovery & profile</h3>
+            <p>Create a musician profile, show your work, and get discovered by producers and studios.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© MuseUp — Built for musicians & studios</div>
+      <div class="footer-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
