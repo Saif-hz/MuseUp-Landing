@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Netlify Forms Setup</title>
+</head>
+<body>
+    <!-- This hidden form helps Netlify detect your forms during build -->
+    <form name="waitlist" netlify netlify-honeypot="bot-field" hidden>
+        <input type="text" name="bot-field" />
+        <input type="email" name="email" />
+        <input type="text" name="plan" />
+        <input type="text" name="timestamp" />
+    </form>
+    
+    <form name="waitlist-cta" netlify netlify-honeypot="bot-field" hidden>
+        <input type="text" name="bot-field" />
+        <input type="email" name="email" />
+        <input type="text" name="timestamp" />
+    </form>
+</body>
+</html>
